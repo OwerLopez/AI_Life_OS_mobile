@@ -1,228 +1,229 @@
 # AI Life OS
 
-### Tu segundo cerebro inteligente personal
+### Your Smart Personal Second Brain
 
-AI Life OS es una aplicación Android nativa que centraliza notas y tareas personales y utiliza inteligencia artificial real (Google Gemini) para resumirlas, clasificarlas y etiquetarlas automáticamente. Está construida como un producto comercial completo, sin datos simulados, sin pantallas de relleno y sin atajos de laboratorio, sobre una arquitectura modular de nivel profesional.
+AI Life OS is a native Android application that centralizes personal notes and tasks, and uses real artificial intelligence (Google Gemini) to summarize, classify, and tag them automatically. It is built as a complete commercial product, with no mocked data, no placeholder screens, and no laboratory shortcuts, relying on a professional-grade modular architecture.
 
----
-
-## Tabla de contenidos
-
-- [Visión general](#visión-general)
-- [Capturas de pantalla](#capturas-de-pantalla)
-- [Funcionalidades principales](#funcionalidades-principales)
-- [Arquitectura y Patrones de Diseño](#arquitectura-y-patrones-de-diseño)
-- [Estrategia Offline-First y Sincronización](#estrategia-offline-first-y-sincronización)
-- [Stack tecnológico](#stack-tecnológico)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Rendimiento y Optimización](#rendimiento-y-optimización)
-- [Puesta en marcha](#puesta-en-marcha)
-- [Seguridad](#seguridad)
-- [Estrategia de Pruebas](#estrategia-de-pruebas)
-- [Estado del proyecto](#estado-del-proyecto)
-- [Autor](#autor)
+Final project for the **Advanced Development on New Platforms** course, National University of San Agustín de Arequipa.
 
 ---
 
-## Visión general
+## Table of Contents
 
-La información personal, ideas, apuntes de reuniones, pendientes, suele dispersarse entre demasiadas aplicaciones y pierde valor cuando no existe una organizacion efectiva. AI Life OS resuelve este problema centralizando la captura de notas y tareas en un solo lugar y delegando en un modelo de lenguaje avanzado las tareas repetitivas de clasificación y resumen. De esta manera, el usuario se concentra únicamente en el ingreso de informacion de valor.
+- [Overview](#overview)
+- [Screenshots](#screenshots)
+- [Core Features](#core-features)
+- [Architecture & Design Patterns](#architecture--design-patterns)
+- [Offline-First Strategy & Synchronization](#offline-first-strategy--synchronization)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Performance & Optimization](#performance--optimization)
+- [Getting Started](#getting-started)
+- [Security](#security)
+- [Testing Strategy](#testing-strategy)
+- [Project Status](#project-status)
+- [Author](#author)
 
-El proyecto demuestra un enfoque de ingenieria de software aplicado a plataformas móviles, implementando autenticación real, persistencia local inmutable, sincronización en la nube mediante colas en segundo plano, y procesamiento con IA real, verificado rigurosamente en dispositivos fisicos.
+---
 
-## Capturas de pantalla
+## Overview
+
+Personal information, ideas, meeting notes, and pending tasks often scatter across too many applications and lose value without effective organization. AI Life OS solves this problem by centralizing the capture of notes and tasks in one place and delegating repetitive classification and summarization tasks to an advanced language model. This way, the user focuses solely on capturing valuable information.
+
+The project demonstrates a software engineering approach applied to mobile platforms, implementing real authentication, immutable local persistence, cloud synchronization via background queues, and real AI processing, all rigorously verified on physical devices.
+
+## Screenshots
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/welcome.png" width="220" alt="Pantalla de bienvenida"/></td>
-    <td><img src="docs/screenshots/login.png" width="220" alt="Inicio de sesión"/></td>
-    <td><img src="docs/screenshots/home.png" width="220" alt="Panel de inicio"/></td>
-    <td><img src="docs/screenshots/notes.png" width="220" alt="Lista de notas"/></td>
+    <td><img src="docs/screenshots/welcome.png" width="220" alt="Welcome Screen"/></td>
+    <td><img src="docs/screenshots/login.png" width="220" alt="Login Screen"/></td>
+    <td><img src="docs/screenshots/home.png" width="220" alt="Home Dashboard"/></td>
+    <td><img src="docs/screenshots/notes.png" width="220" alt="Notes List"/></td>
   </tr>
   <tr>
-    <td align="center"><sub>Bienvenida</sub></td>
-    <td align="center"><sub>Inicio de sesión</sub></td>
-    <td align="center"><sub>Panel de inicio</sub></td>
-    <td align="center"><sub>Notas</sub></td>
+    <td align="center"><sub>Welcome</sub></td>
+    <td align="center"><sub>Login</sub></td>
+    <td align="center"><sub>Home Dashboard</sub></td>
+    <td align="center"><sub>Notes</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/ai_enrichment.png" width="220" alt="Enriquecimiento con IA"/></td>
-    <td><img src="docs/screenshots/tasks.png" width="220" alt="Tareas"/></td>
-    <td><img src="docs/screenshots/settings.png" width="220" alt="Ajustes"/></td>
-    <td><img src="docs/screenshots/profile.png" width="220" alt="Perfil"/></td>
+    <td><img src="docs/screenshots/ai_enrichment.png" width="220" alt="AI Enrichment"/></td>
+    <td><img src="docs/screenshots/tasks.png" width="220" alt="Tasks"/></td>
+    <td><img src="docs/screenshots/settings.png" width="220" alt="Settings"/></td>
+    <td><img src="docs/screenshots/profile.png" width="220" alt="Profile"/></td>
   </tr>
   <tr>
-    <td align="center"><sub>Enriquecimiento con IA</sub></td>
-    <td align="center"><sub>Tareas</sub></td>
-    <td align="center"><sub>Ajustes</sub></td>
-    <td align="center"><sub>Perfil</sub></td>
+    <td align="center"><sub>AI Enrichment</sub></td>
+    <td align="center"><sub>Tasks</sub></td>
+    <td align="center"><sub>Settings</sub></td>
+    <td align="center"><sub>Profile</sub></td>
   </tr>
 </table>
 
-## Funcionalidades principales
+## Core Features
 
-**Autenticación robusta y gestión de sesiones**
-Registro e inicio de sesión integrando Firebase Authentication. Soporta autenticación mediante correo electronico y credenciales de Google utilizando Credential Manager. Incluye sesion persistente, cierre de sesion controlado y gestion del perfil de usuario, sincronizando metadatos de identidad.
+**Robust Authentication & Session Management**
+Registration and login integrated with Firebase Authentication. Supports email/password authentication and Google credentials via Credential Manager. Includes persistent sessions, controlled logout, and user profile management syncing identity metadata.
 
-**Notas inteligentes con asistencia de IA**
-Motor de creación, edición y búsqueda de notas. Un servicio de enriquecimiento envia el texto sin formato a Google Gemini y retorna un modelo estructurado con un resumen sintetizado, categoría semantica y etiquetas contextuales.
+**Smart Notes with AI Assistance**
+Engine for creating, editing, and searching notes. An enrichment service sends raw text to Google Gemini and returns a structured model with a synthesized summary, semantic category, and contextual tags.
 
-**Gestión de tareas reactiva**
-Administrador de tareas con definicion de prioridad (baja, media, alta) y control de plazos (fecha límite). Permite la transición de estados (pendiente a completada), y programa alarmas y recordatorios precisos en el sistema operativo Android mediante WorkManager.
+**Reactive Task Management**
+Task manager with priority definition (low, medium, high) and deadline control. Allows state transitions (pending to completed), and schedules precise OS-level alarms and reminders via WorkManager.
 
-**Panel de inicio reactivo (Dashboard)**
-Panel de métricas (notas totales, tareas pendientes, tareas completadas, actividad reciente) calculadas de forma asincrona y en tiempo real observando flujos reactivos desde la base de datos local (Room). Ningun valor es estático o derivado en memoria.
+**Reactive Dashboard**
+Metrics dashboard (total notes, pending tasks, completed tasks, recent activity) calculated asynchronously in real-time by observing reactive flows from the local database (Room). No value is static or derived in-memory.
 
-**Búsqueda local de texto completo**
-Motor de búsqueda asíncrono que realiza consultas sobre campos de titulo, contenido, categorias y etiquetas, retornando flujos de datos inmediatos sin bloquear el hilo principal de la interfaz grafica.
+**Local Full-Text Search**
+Asynchronous search engine that performs queries across title, content, category, and tag fields, returning immediate data flows without blocking the main UI thread.
 
-**Sincronizacion en segundo plano**
-Implementacion del patron offline-first. Las entidades se almacenan inmediatamente en almacenamiento SQLite local. Un worker diferido sincroniza asincronamente las diferencias hacia Cloud Firestore cuando las condiciones de red son optimas.
+**Background Synchronization**
+Implementation of the offline-first pattern. Entities are immediately stored in the local SQLite storage. A deferred worker asynchronously synchronizes differences to Cloud Firestore when network conditions are optimal.
 
-**Sistema de notificaciones locales**
-Generacion de notificaciones del sistema organizadas por canales diferenciados (sincronizacion, recordatorios, inteligencia artificial), cumpliendo con las ultimas politicas de permisos granulares introducidas en Android 13.
+**Local Notification System**
+Generation of system notifications organized by differentiated channels (synchronization, reminders, artificial intelligence), complying with the latest granular permission policies introduced in Android 13.
 
-## Arquitectura y Patrones de Diseño
+## Architecture & Design Patterns
 
-El proyecto implementa **Clean Architecture** estructurada en multiples modulos de Gradle. Esta segregación impone límites arquitectónicos estrictos en tiempo de compilación.
+The project implements **Clean Architecture** structured across multiple Gradle modules. This segregation enforces strict architectural boundaries at compile time.
 
-**Regla de Dependencia Estricta**
-Los modulos de presentacion (feature) y acceso a datos (data) dependen unicamente de los modulos de dominio (domain) y nucleo (core). La logica de negocio es agnostica al framework de Android.
+**Strict Dependency Rule**
+Presentation (feature) and data access (data) modules depend exclusively on domain (domain) and core (core) modules. Business logic is completely agnostic to the Android framework.
 
-**Flujo de Datos Unidireccional (UDF)**
-La comunicacion entre la capa de interfaz grafica y la logica de presentacion sigue un patron UDF estricto:
-
+**Unidirectional Data Flow (UDF)**
+Communication between the UI layer and presentation logic follows a strict UDF pattern:
 ```
 Jetpack Compose  ->  Action / Intent  ->  ViewModel  ->  UseCase  ->  Repository  ->  Local Database (Room)
 Jetpack Compose  <-  StateFlow<UiState>  <-  ViewModel
 ```
+Each screen consumes a single immutable `StateFlow<UiState>`. User events flow in a single direction, guaranteeing a predictable and highly testable state.
 
-Cada pantalla consume un unico flujo inmutable `StateFlow<UiState>`. Los eventos de usuario fluyen en una sola direccion, garantizando un estado predecible y altamente comprobable.
+**Dependency Injection (DI)**
+Component lifecycles are centrally managed using Hilt (based on Dagger). Components are defined with specific scopes (SingletonComponent, ViewModelComponent) to prevent memory leaks and promote modularity.
 
-**Inyección de Dependencias (DI)**
-El ciclo de vida de los componentes se administra de forma centralizada mediante Hilt (basado en Dagger). Se definen componentes con alcances especificos (SingletonComponent, ViewModelComponent) para evitar fugas de memoria y favorecer la modularidad.
+## Offline-First Strategy & Synchronization
 
-## Estrategia Offline-First y Sincronización
+The application is designed to operate with zero latency for the user.
 
-La aplicacion esta diseñada para operar con latencia cero frente al usuario.
+1. **Single Source of Truth (SSOT)**: The local database (Room) is the only direct data provider for the graphical interface.
+2. **Asynchronous Mutations**: Writes are saved locally with a timestamp and a client-generated UUID. Entities feature a state flag indicating whether they have been synchronized.
+3. **Deferred Reconciliation**: WorkManager is used to orchestrate background jobs (SyncWorker). When the device regains internet connection, the worker reads all pending transactions, applies writes via transactions to Firebase Firestore, and finally marks the local records as successfully synchronized.
 
-1. **Unica Fuente de Verdad (Single Source of Truth)**: La base de datos local (Room) es el unico proveedor directo de datos para la interfaz grafica.
-2. **Mutaciones Asíncronas**: Las escrituras se guardan localmente con una marca de tiempo y un identificador UUID generado por el cliente. Las entidades tienen una bandera de estado indicando si han sido sincronizadas.
-3. **Reconciliacion Diferida**: Se utiliza WorkManager para orquestar trabajos en segundo plano (SyncWorker). Cuando el dispositivo recupera conexion a internet, el trabajador lee todas las transacciones pendientes, aplica las escrituras mediante transacciones a Firebase Firestore, y finalmente marca los registros locales como sincronizados de forma exitosa.
+## Tech Stack
 
-## Stack tecnológico
-
-| Categoría                  | Tecnología                                   |
+| Category                  | Technology                                   |
 | -------------------------- | -------------------------------------------- |
-| Lenguaje                   | Kotlin                                       |
-| Interfaz y UI              | Jetpack Compose, Material Design 3           |
-| Navegación                 | Navigation Compose                           |
-| Inyección de dependencias  | Hilt, Dagger                                 |
-| Concurrencia               | Kotlin Coroutines, Flow / StateFlow          |
-| Persistencia local         | Room SQLite Database                         |
-| Almacenamiento clave-valor | DataStore Preferences                        |
-| Trabajos asíncronos        | WorkManager                                  |
-| Gestión de Identidad       | Firebase Authentication, Credential Manager  |
+| Language                   | Kotlin                                       |
+| Interface & UI             | Jetpack Compose, Material Design 3           |
+| Navigation                 | Navigation Compose                           |
+| Dependency Injection       | Hilt, Dagger                                 |
+| Concurrency                | Kotlin Coroutines, Flow / StateFlow          |
+| Local Persistence          | Room SQLite Database                         |
+| Key-Value Storage          | DataStore Preferences                        |
+| Background Jobs            | WorkManager                                  |
+| Identity Management        | Firebase Authentication, Credential Manager  |
 | Cloud Backend              | Cloud Firestore, Firebase Cloud Messaging    |
-| Red y API                  | Retrofit, OkHttp, kotlinx.serialization      |
-| Inteligencia artificial    | Google Gemini SDK                            |
-| Seguridad                  | EncryptedSharedPreferences, Keystore Android |
-| Gestión de imágenes        | Coil Compose                                 |
+| Network & API              | Retrofit, OkHttp, kotlinx.serialization      |
+| Artificial Intelligence    | Google Gemini SDK                            |
+| Security                   | EncryptedSharedPreferences, Android Keystore |
+| Image Management           | Coil Compose                                 |
 | Testing                    | JUnit 4, MockK, Turbine, coroutines-test     |
 
-## Estructura del proyecto
+## Project Structure
 
-El repositorio está organizado en 17 módulos Gradle optimizados para cache y construccion paralela:
+The repository is organized into 17 Gradle modules optimized for parallel building and caching:
 
 ```
-:app                    Punto de entrada, manifiesto base, WorkManager, Firebase, DI principal.
-:domain                 Logica de negocio pura. Entidades, interfaces de repositorios y Casos de Uso.
-:data                   Implementaciones concretas de repositorios, DAOs de Room, Firestore.
+:app                    Entry point, base manifest, WorkManager, Firebase, main DI.
+:domain                 Pure business logic. Entities, repository interfaces, and Use Cases.
+:data                   Concrete repository implementations, Room DAOs, Firestore.
 
-:core:common            Estructuras comunes (Result, TimeProvider, Dispatchers Hilt).
-:core:designsystem      Tokens visuales, tematica base (Material 3) y componentes atomicos Compose.
-:core:database          Configuracion centralizada de la base de datos Room, migraciones.
-:core:network           Cliente HTTP base, interceptores OkHttp y adaptadores Retrofit.
-:core:security          Contenedores de almacenamiento cifrado (MasterKey).
+:core:common            Common structures (Result, TimeProvider, Hilt Dispatchers).
+:core:designsystem      Visual tokens, base theme (Material 3), and atomic Compose components.
+:core:database          Centralized Room database configuration, migrations.
+:core:network           Base HTTP client, OkHttp interceptors, and Retrofit adapters.
+:core:security          Encrypted storage containers (MasterKey).
 
-:feature:auth           Dominio de presentacion: Inicio de sesion y registro.
-:feature:home           Dominio de presentacion: Panel de metricas y tablero principal.
-:feature:notes          Dominio de presentacion: Editor interactivo de notas, busqueda e integracion IA.
-:feature:tasks          Dominio de presentacion: Tareas, priorizacion e indicadores de fechas.
-:feature:aiassistant    Dominio de presentacion: Modulo conversacional/sintetizador generico de Gemini.
-:feature:search         Dominio de presentacion: Motor de consultas sobre datos agregados.
-:feature:profile        Dominio de presentacion: Panel de administracion de identidad y sesion.
-:feature:settings       Dominio de presentacion: Preferencias globales de la aplicacion y UI.
+:feature:auth           Presentation domain: Login and registration.
+:feature:home           Presentation domain: Metrics dashboard and main board.
+:feature:notes          Presentation domain: Interactive notes editor, search, and AI integration.
+:feature:tasks          Presentation domain: Tasks, prioritization, and deadline indicators.
+:feature:aiassistant    Presentation domain: Conversational module / generic Gemini synthesizer.
+:feature:search         Presentation domain: Query engine over aggregated data.
+:feature:profile        Presentation domain: Identity and session administration panel.
+:feature:settings       Presentation domain: Global application and UI preferences.
 ```
 
-## Rendimiento y Optimización
+## Performance & Optimization
 
-- **Modularizacion granular**: Permite a Gradle maximizar el paralelismo durante la fase de compilación y evitar reconstrucciones innecesarias aprovechando el cache de compilación.
-- **Reduccion de recomposiciones**: Optimizacion del rendimiento en Jetpack Compose asegurando que las clases de estado mantengan inmutabilidad estricta y utilizando correctamente constructores como `remember` y listados `Lazy`.
-- **R8 y Minificación**: Configuracion estricta de ofuscacion y reduccion de codigo (`minifyEnabled true`) en los perfiles de `release` para descartar dependencias no utilizadas y optimizar el tamaño final del paquete APK/AAB.
-- **Flujos compartidos y de-bouncing**: Las busquedas locales sobre Room utilizan operadores de corrutinas (`distinctUntilChanged`) para no emitir eventos superfluos a la interfaz.
+- **Granular Modularization**: Allows Gradle to maximize parallelism during the compilation phase and avoid unnecessary rebuilds by leveraging the build cache.
+- **Recomposition Reduction**: Performance optimization in Jetpack Compose by ensuring state classes maintain strict immutability and correctly utilizing constructors like `remember` and `Lazy` lists.
+- **R8 and Minification**: Strict obfuscation and code shrinking configuration (`minifyEnabled true`) in release profiles to discard unused dependencies and optimize the final APK/AAB bundle size.
+- **Shared Flows and Debouncing**: Local queries over Room utilize coroutine operators (`distinctUntilChanged`) to avoid emitting superfluous events to the UI.
 
-## Puesta en marcha
+## Getting Started
 
-El proyecto requiere la inyección de la configuración de Firebase durante la compilación, debido al plugin `google-services`.
+The project requires Firebase configuration injection during compilation due to the `google-services` plugin.
 
-### 1. Configurar entorno en la nube de Firebase
+### 1. Set Up Firebase Cloud Environment
 
-1. Crear un proyecto en [Firebase Console](https://console.firebase.google.com).
-2. Agregar una aplicación Android asociando el nombre de paquete `com.ailifeos.app`.
-3. Habilitar la autenticación con **Correo/Contraseña** y el proveedor de **Google**.
-4. Extraer el certificado SHA-1 de desarrollo local (mediante la tarea Gradle `signingReport`) y agregarlo a los parámetros de Firebase.
-5. Descargar el archivo criptografico generado `google-services.json` y ubicarlo en el directorio raíz del módulo `app/`. (Tomar de referencia `app/google-services.json.example`).
+1. Create a project in the [Firebase Console](https://console.firebase.google.com).
+2. Add an Android app associating the package name `com.ailifeos.app`.
+3. Enable authentication with **Email/Password** and the **Google** provider.
+4. Extract the local development SHA-1 certificate (via the Gradle `signingReport` task) and add it to the Firebase parameters.
+5. Download the generated `google-services.json` cryptographic file and place it in the root directory of the `app/` module. (Use `app/google-services.json.example` as a reference).
 
-### 2. Suministrar credenciales de Inteligencia Artificial
+### 2. Supply Artificial Intelligence Credentials
 
-Generar una clave de API valida a través de [Google AI Studio](https://aistudio.google.com/app/apikey). Insertarla en el archivo local de variables del entorno de compilación `local.properties`:
+Generate a valid API key via [Google AI Studio](https://aistudio.google.com/app/apikey). Insert it into the local build environment variables file `local.properties`:
 
 ```properties
-GEMINI_API_KEY=tu_api_key_privada
+GEMINI_API_KEY=your_private_api_key
 ```
 
-Ante la ausencia de la variable, el inyector de dependencias inyectará un proveedor ficticio en blanco y el asistente reportará un estado inactivo transparente hacia el usuario.
+In the absence of the variable, the dependency injector will provide a blank dummy provider, and the assistant will report a transparent inactive state to the user.
 
-### 3. Compilación de artefactos
+### 3. Build Artifacts
 
-Sincronizar los scripts de Gradle con Android Studio (Ladybug o version posterior) y compilar la variante de desarrollo apuntando hacia un entorno con API 26 como minimo.
+Sync the Gradle scripts with Android Studio (Ladybug or later version) and build the development variant targeting an environment with API 26 as a minimum.
 
-## Seguridad
+## Security
 
-- **Segregación de secretos**: Las claves API o certificados no forman parte del control de versiones. El archivo `local.properties` y `google-services.json` estan excluidos.
-- **Inyección en tiempo de compilación**: La constante `GEMINI_API_KEY` se transfiere a una variable estatica inyectada mediante `BuildConfig`. Ademas se utiliza el almacen de hardware protegido de Android (`EncryptedSharedPreferences`) para guardar configuraciones sensibles.
-- **Limpieza de interceptores**: Los encabezados que portan credenciales o metadatos de autorizacion son enmascarados explícitamente en el registro y bitacoras de red de OkHttp.
+- **Secret Segregation**: API keys or certificates are not part of version control. The `local.properties` and `google-services.json` files are excluded.
+- **Compile-Time Injection**: The `GEMINI_API_KEY` constant is transferred to a static variable injected via `BuildConfig`. Additionally, the Android protected hardware keystore (`EncryptedSharedPreferences`) is used to store sensitive configurations at runtime.
+- **Interceptor Sanitization**: Headers carrying credentials or authorization metadata are explicitly masked in the OkHttp network logs and registries.
 
-## Estrategia de Pruebas
+## Testing Strategy
 
-Se aplica un modelo de testing enfocado primordialmente en aislar la logica critica y asegurar la integridad de la logica de presentacion.
+A testing model is applied primarily focused on isolating critical logic and ensuring the integrity of the presentation logic.
 
-- **Pruebas unitarias de Dominio y Casos de Uso**: Verificacion de las reglas de negocio base mediante JUnit 4.
-- **Mocking avanzado**: Inyeccion de dobles de prueba mediante MockK sobre interfaces de repositorios para emular respuestas exitosas o errores asincronos.
-- **Validacion de flujos (Turbine)**: Afirmaciones directas sobre la emision de eventos a lo largo de los `StateFlow` y conductos asincronos manejados por los `ViewModel`, empleando bibliotecas como `Turbine` y `kotlinx-coroutines-test`.
+- **Domain and Use Case Unit Tests**: Verification of base business rules using JUnit 4.
+- **Advanced Mocking**: Injection of test doubles via MockK over repository interfaces to emulate successful responses or asynchronous errors.
+- **Flow Validation (Turbine)**: Direct assertions on event emission along `StateFlow` and asynchronous conduits managed by ViewModels, utilizing libraries like `Turbine` and `kotlinx-coroutines-test`.
 
-Para ejecutar las baterias de prueba integradas:
+To run the integrated test suites:
 
 ```bash
 ./gradlew testDebugUnitTest
 ```
 
-## Estado del proyecto
+## Project Status
 
-| Componente Arquitectónico                                  | Nivel de madurez |
-| ---------------------------------------------------------- | ---------------- |
-| Arquitectura modular (17 módulos cohesivos)                | Completo         |
-| Infraestructura de Autenticación (Email / Google)          | Completo         |
-| Persistencia relacional local reactiva (Room)              | Completo         |
-| Middleware de integracion con el modelo fundacional Gemini | Completo         |
-| Sincronización asíncrona transaccional (WorkManager)       | Completo         |
-| Sistema generador de notificaciones locales adaptativas    | Completo         |
-| Sistema de diseño (Tokens y Componentes Compose)           | Completo         |
-| Batería de pruebas unitarias sobre capa de dominio         | Implementado     |
-| Configuracion para distribución e integración (Release)    | Configurado      |
+| Architectural Component                                    | Maturity Level |
+| ---------------------------------------------------------- | -------------- |
+| Modular architecture (17 cohesive modules)                 | Complete       |
+| Authentication Infrastructure (Email / Google)             | Complete       |
+| Reactive local relational persistence (Room)               | Complete       |
+| Gemini foundational model integration middleware           | Complete       |
+| Transactional asynchronous synchronization (WorkManager)   | Complete       |
+| Adaptive local notification generator system               | Complete       |
+| Design system (Tokens and Compose Components)              | Complete       |
+| Unit testing suite on domain layer                         | Implemented    |
+| Distribution and integration configuration (Release)       | Configured     |
 
-## Autor
+## Author
 
 **Ower Frank Lopez Arela**
-Universidad Nacional de San Agustín de Arequipa — Ingeniería de Sistemas
+National University of San Agustín de Arequipa
+Systems Engineering
