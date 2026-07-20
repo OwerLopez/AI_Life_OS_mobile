@@ -1,0 +1,5 @@
+<resources>
+    <!-- OAuth 2.0 Web client ID of the Firebase project (public, not a secret).
+         Used by Credential Manager to request a Google ID token. -->
+    <string name="google_web_client_id" translatable="false">999310550201-luiskmj7ktc9svi7v4j04b9ao48dqg7o.apps.googleusercontent.com</string>
+</resources>

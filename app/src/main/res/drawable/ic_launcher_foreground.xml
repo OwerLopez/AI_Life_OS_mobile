@@ -1,26 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AI Life OS mark: a two-point "spark" glyph — the same motif used for the
+     AI Assistant icon throughout the app, centered in the adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Museum pillars icon -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,28L30,42L30,44L78,44L78,42Z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,46L38,46L38,70L34,70Z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M46,46L50,46L50,70L46,70Z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M58,46L62,46L62,70L58,70Z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M70,46L74,46L74,70L70,70Z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M28,72L80,72L80,76L28,76Z"/>
+    <group
+        android:translateX="21"
+        android:translateY="26.75"
+        android:scaleX="2.75"
+        android:scaleY="2.75">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M19,9l1.25,-2.75L23,5l-2.75,-1.25L19,1l-1.25,2.75L15,5l2.75,1.25L19,9z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M11.5,9.5L9,4L6.5,9.5L1,12l5.5,2.5L9,20l2.5,-5.5L17,12L11.5,9.5z" />
+    </group>
 </vector>

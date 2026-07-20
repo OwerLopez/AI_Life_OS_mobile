@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base app theme. Compose drives the real UI colors via MaterialTheme; this
+         only styles the window before the first Compose frame. -->
+    <style name="Theme.AILifeOS" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <!-- Splash screen (androidx.core:core-splashscreen). -->
+    <style name="Theme.AILifeOS.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_app_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.AILifeOS</item>
+    </style>
+
+</resources>

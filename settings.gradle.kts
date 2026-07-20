@@ -1,3 +1,5 @@
+@file:Suppress("UnstableApiUsage")
+
 pluginManagement {
     repositories {
         google {
@@ -12,8 +14,6 @@ pluginManagement {
     }
 }
 
-plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" }
-
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -22,6 +22,24 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Virtual Museum App"
+rootProject.name = "AILifeOS"
 
 include(":app")
+
+include(":core:common")
+include(":core:designsystem")
+include(":core:database")
+include(":core:network")
+include(":core:security")
+
+include(":domain")
+include(":data")
+
+include(":feature:auth")
+include(":feature:home")
+include(":feature:notes")
+include(":feature:tasks")
+include(":feature:aiassistant")
+include(":feature:search")
+include(":feature:profile")
+include(":feature:settings")
