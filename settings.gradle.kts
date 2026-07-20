@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Modular Store App"
+rootProject.name = "Virtual Museum App"
 
 include(":app")

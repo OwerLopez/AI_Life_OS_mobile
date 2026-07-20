@@ -1,16 +1,14 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.google.devtools.ksp)
-    alias(libs.plugins.secrets)
 }
 
 android {
-    namespace = "com.example.modularstore"
+    namespace = "com.example.virtualmuseum"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.modularstore"
+        applicationId = "com.example.virtualmuseum"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -31,7 +29,6 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig = true
     }
 }
 
@@ -49,8 +46,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.coil.compose)
-    
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.espresso.core)
