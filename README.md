@@ -80,7 +80,7 @@ Búsqueda de texto completo sobre título, contenido, categoría y etiquetas de 
 Pantalla dedicada para resumir cualquier texto libre usando Gemini, útil más allá de las notas guardadas.
 
 **Sincronización en segundo plano**
-Las notas y tareas se guardan primero en la base de datos local (Room) y un `Worker` periódico las sincroniza hacia Cloud Firestore en cuanto hay conexión, siguiendo el patrón *offline-first*: la aplicación es completamente utilizable sin conexión a internet.
+Las notas y tareas se guardan primero en la base de datos local (Room) y un `Worker` periódico las sincroniza hacia Cloud Firestore en cuanto hay conexión, siguiendo el patrón _offline-first_: la aplicación es completamente utilizable sin conexión a internet.
 
 **Notificaciones**
 Notificaciones locales de tareas próximas a vencer y resúmenes de IA generados en segundo plano, además de integración con Firebase Cloud Messaging, organizadas en canales diferenciados y respetando el permiso de notificaciones de Android 13 en adelante.
@@ -101,23 +101,23 @@ Cada pantalla expone un único `StateFlow<UiState>` inmutable desde su `ViewMode
 
 ## Stack tecnológico
 
-| Categoría | Tecnología |
-|---|---|
-| Lenguaje | Kotlin |
-| Interfaz | Jetpack Compose, Material Design 3 |
-| Navegación | Navigation Compose |
-| Inyección de dependencias | Hilt |
-| Concurrencia | Kotlin Coroutines, Flow / StateFlow |
-| Persistencia local | Room |
-| Preferencias | DataStore |
-| Trabajo en segundo plano | WorkManager |
-| Autenticación | Firebase Authentication, Credential Manager |
-| Backend en la nube | Cloud Firestore, Firebase Cloud Messaging |
-| Red | Retrofit, OkHttp, kotlinx.serialization |
-| Inteligencia artificial | API de Google Gemini |
-| Almacenamiento seguro | EncryptedSharedPreferences |
-| Carga de imágenes | Coil |
-| Pruebas | JUnit, MockK, Turbine, kotlinx-coroutines-test |
+| Categoría                 | Tecnología                                     |
+| ------------------------- | ---------------------------------------------- |
+| Lenguaje                  | Kotlin                                         |
+| Interfaz                  | Jetpack Compose, Material Design 3             |
+| Navegación                | Navigation Compose                             |
+| Inyección de dependencias | Hilt                                           |
+| Concurrencia              | Kotlin Coroutines, Flow / StateFlow            |
+| Persistencia local        | Room                                           |
+| Preferencias              | DataStore                                      |
+| Trabajo en segundo plano  | WorkManager                                    |
+| Autenticación             | Firebase Authentication, Credential Manager    |
+| Backend en la nube        | Cloud Firestore, Firebase Cloud Messaging      |
+| Red                       | Retrofit, OkHttp, kotlinx.serialization        |
+| Inteligencia artificial   | API de Google Gemini                           |
+| Almacenamiento seguro     | EncryptedSharedPreferences                     |
+| Carga de imágenes         | Coil                                           |
+| Pruebas                   | JUnit, MockK, Turbine, kotlinx-coroutines-test |
 
 ## Estructura del proyecto
 
@@ -152,7 +152,7 @@ El proyecto requiere un proyecto propio de Firebase para compilar el módulo `:a
 
 1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com).
 2. Agrega una aplicación Android con el paquete `com.ailifeos.app`.
-3. Habilita los proveedores **Email/Password** y **Google** en *Authentication → Sign-in method*.
+3. Habilita los proveedores **Email/Password** y **Google** en _Authentication → Sign-in method_.
 4. Registra la huella SHA-1 de tu entorno de desarrollo en la configuración de la app Android del proyecto (necesaria para el inicio de sesión con Google).
 5. Descarga el archivo `google-services.json` real y colócalo en `app/google-services.json`. Existe una plantilla de referencia en `app/google-services.json.example`.
 
@@ -187,17 +187,17 @@ El proyecto incluye pruebas unitarias sobre la capa de dominio, los repositorios
 
 ## Estado del proyecto
 
-| Área | Estado |
-|---|---|
-| Arquitectura modular (17 módulos) | Completo |
-| Autenticación (correo/contraseña y Google) | Completo |
-| Persistencia offline-first (Room) | Completo |
-| Integración con Google Gemini | Completo |
-| Sincronización en segundo plano (WorkManager + Firestore) | Completo |
-| Notificaciones locales y remotas (FCM) | Completo |
-| Sistema de diseño propio (Jetpack Compose) | Completo |
-| Pruebas unitarias | Base incluida |
-| Preparación para Play Store (icono, ProGuard, minificación) | Configurado |
+| Área                                                        | Estado        |
+| ----------------------------------------------------------- | ------------- |
+| Arquitectura modular (17 módulos)                           | Completo      |
+| Autenticación (correo/contraseña y Google)                  | Completo      |
+| Persistencia offline-first (Room)                           | Completo      |
+| Integración con Google Gemini                               | Completo      |
+| Sincronización en segundo plano (WorkManager + Firestore)   | Completo      |
+| Notificaciones locales y remotas (FCM)                      | Completo      |
+| Sistema de diseño propio (Jetpack Compose)                  | Completo      |
+| Pruebas unitarias                                           | Base incluida |
+| Preparación para Play Store (icono, ProGuard, minificación) | Configurado   |
 
 ## Autor
 
