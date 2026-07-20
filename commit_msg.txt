@@ -1,0 +1,21 @@
+feat: lanzamiento inicial de AI Life OS (Versión 1.0)
+
+Implementación completa de la aplicación nativa AI Life OS, una 
+plataforma offline-first para la gestión inteligente de notas y tareas.
+
+- Arquitectura: Implementación de Clean Architecture escalable dividida en 17 
+  módulos Gradle (app, domain, data, core, features).
+- Patrones: Uso estricto de Unidirectional Data Flow (UDF) con Jetpack Compose 
+  y flujos reactivos (StateFlow) desde Room hacia la UI.
+- Persistencia & Sync: Base de datos local inmutable con Room (Single Source 
+  of Truth) y orquestación de sincronización diferida hacia Firestore 
+  mediante WorkManager.
+- Autenticación: Integración de Firebase Auth soportando inicio de sesión por 
+  correo y Single Sign-On nativo (Credential Manager) con cuentas de Google.
+- Inteligencia Artificial: Inyección de Google Gemini SDK para el 
+  enriquecimiento semántico de notas (auto-resumen y generación de 
+  etiquetas) y el asistente de texto libre.
+- Notificaciones: Sistema de notificaciones locales y recordatorios para 
+  vencimiento de tareas.
+- UI/UX: Implementación total usando Material Design 3, tematización dinámica, 
+  y soporte nativo para Modo Oscuro.
